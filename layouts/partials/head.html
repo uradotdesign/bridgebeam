@@ -4,7 +4,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 {{ if eq .Kind "404" }}
-  <title>{{ i18n "notFound" }} | {{ site.Title }}</title>
+  <title>404 – {{ i18n "notFound" }} | {{ site.Title }}</title>
   <meta name="robots" content="noindex">
 {{ else }}
   {{ partial "metadata.html" . }}

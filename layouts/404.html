@@ -1,8 +1,11 @@
 {{ define "main" }}
-  <div class="prose">
-    <h1>{{ i18n "notFound" }}</h1>
-    {{ range hugo.Sites }}
-      <p><a href="{{ .Home.RelPermalink }}" lang="{{ .Language.Lang }}">{{ .Title }} · {{ .Language.Label }}</a></p>
-    {{ end }}
+  <div class="missing wrap">
+    <img src="/img/illustrations/404.svg" width="420" height="168" alt="">
+    <h1><span class="sr-only">404 — </span>{{ i18n "notFound" }}</h1>
+    <p>{{ i18n "missingPage" }}</p>
+    <div class="recovery">
+      <a class="button" href="{{ site.Home.RelPermalink }}">{{ i18n "backHome" }}</a>
+      <a href="{{ site.Home.RelPermalink }}#plans">{{ i18n "viewPlans" }} <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 {{ end }}
