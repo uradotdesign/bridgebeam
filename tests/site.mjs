@@ -33,6 +33,9 @@ async function openPage(width, javaScriptEnabled) {
   await context.route('**/*', route => {
     const url = new URL(route.request().url())
     if (url.href === analytics) return route.fulfill({ contentType: 'application/javascript', body: '' })
+    if (url.href === origin + '/missing/nested/page/') {
+      return route.fulfill({ status: 404, path: file('/404.html') })
+    }
     if (url.origin !== origin || !existsSync(file(url.pathname))) {
       failures.push(url.href)
       return route.abort()
@@ -52,6 +55,9 @@ async function checkMetadata(page, path) {
   assert.equal(await attr('script[src]', 'data-domain'), new URL(origin).hostname)
   if (errors.includes(path)) {
     assert.equal(await meta('robots'), 'noindex')
+    const home = path.startsWith('/de/') ? '/de/' : '/en/'
+    assert.equal(await attr('.recovery .button', 'href'), home)
+    assert.equal(await attr('.recovery a:last-child', 'href'), home + '#plans')
     return
   }
   const title = await page.title()
@@ -130,6 +136,17 @@ try {
     const page = await openPage(width, scripts)
     await page.goto(origin)
     await page.waitForURL(origin + '/en/')
+    for (const lang of languages) {
+      const home = origin + '/' + lang + '/'
+      await page.goto(home + 'imprint/')
+      await page.locator('header .brand img').click()
+      await page.waitForURL(home)
+      assert.equal(await page.locator('.hero h1').count(), 1)
+    }
+    const missing = await page.goto(origin + '/missing/nested/page/')
+    assert.equal(missing.status(), 404)
+    await page.locator('.recovery .button').click()
+    await page.waitForURL(origin + '/en/')
     for (const path of [...pages, ...errors]) {
       await page.goto(origin + path)
       console.log(width, path)
@@ -147,7 +164,12 @@ try {
         for (const url of urls.map(href => new URL(href))) {
           if (url.origin !== origin) continue
           assert.ok(existsSync(file(url.pathname)), url.href)
-          if (url.hash) assert.equal(await page.locator(url.hash).count(), 1)
+          if (url.hash) {
+            const count = await page.evaluate(([html, hash]) =>
+              new DOMParser().parseFromString(html, 'text/html').querySelectorAll(hash).length,
+              [read(url.pathname), url.hash])
+            assert.equal(count, 1, url.href)
+          }
         }
         const { violations } = await new AxeBuilder({ page }).analyze()
         assert.deepEqual(violations.map(v => [v.id, v.nodes.map(n => n.target)]), [])

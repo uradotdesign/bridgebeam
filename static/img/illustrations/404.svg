@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 168" width="420" height="168">
+  <defs>
+    <path id="four" fill-rule="evenodd" d="M0 66 44 0h35v62h15v24H79v22H51V86H0Zm29-4h22V28Z"/>
+    <path id="zero" fill-rule="evenodd" d="M0 46Q0 0 46 0t46 46v20q0 46-46 46T0 66Zm30 19q0 21 16 21t16-21V47q0-21-16-21T30 47Z"/>
+    <g id="digits">
+      <use href="#four"/>
+      <use href="#zero" x="106" y="-2"/>
+      <use href="#four" x="210"/>
+    </g>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b8d6f4" offset=".28"/>
+      <stop stop-color="#73afea" offset=".28"/>
+      <stop stop-color="#73afea" offset=".7"/>
+      <stop stop-color="#b8d6f4" offset=".7"/>
+    </linearGradient>
+    <path id="spark" d="M0-18Q4-4 18 0 4 4 0 18-4 4-18 0-4-4 0-18Z"/>
+  </defs>
+  <g transform="translate(54 25)">
+    <use href="#digits" x="8" y="10" fill="#18181b"/>
+    <g fill="#1f78d1">
+      <use href="#digits" x="6" y="6"/>
+      <use href="#digits" x="4" y="4"/>
+      <use href="#digits" x="2" y="2"/>
+    </g>
+    <use href="#digits" fill="url(#blue)"/>
+  </g>
+  <use href="#spark" x="42" y="42" fill="#1f78d1"/>
+  <use href="#spark" x="395" y="111" fill="#73afea"/>
+  <use href="#spark" transform="translate(364 28) scale(.52)" fill="#73afea"/>
+  <use href="#spark" transform="translate(32 124) scale(.5)" fill="#b8d6f4"/>
+</svg>
