@@ -1,0 +1,20 @@
+[lite]
+hours = 4
+call = "https://cal.com/bridgebeam/lite"
+monthly = { price = 400, link = "https://pay.ura.design/b/7sIaHo61Zaqb7O8aEE" }
+sixmonths = { price = 360, saving = "10%", link = "https://pay.ura.design/b/14k5n4eyv0PB7O86oB" }
+annually = { price = 320, saving = "20%", link = "https://pay.ura.design/b/fZeeXE4XV8i3ecw3cq" }
+
+[standard]
+hours = 10
+call = "https://cal.com/bridgebeam/standard"
+monthly = { price = 900, saving = "10%", link = "https://pay.ura.design/b/5kA8zgaif9m7fgAeVc" }
+sixmonths = { price = 800, saving = "20%", link = "https://pay.ura.design/b/5kAbLs3TR7dZgkE9AM" }
+annually = { price = 700, saving = "30%", link = "https://pay.ura.design/b/aEU6r81LJ7dZ7O89AL" }
+
+[professional]
+hours = 32
+call = "https://cal.com/bridgebeam/premium"
+monthly = { price = 2560, saving = "20%", link = "https://pay.ura.design/b/6oEcPwdureGr1pK28p" }
+sixmonths = { price = 2240, saving = "30%", link = "https://pay.ura.design/b/14kaHogGDcyjb0kdR5" }
+annually = { price = 1920, saving = "40%", link = "https://pay.ura.design/b/fZe5n4bmjgOzd8sbIY" }

@@ -1,14 +1,8 @@
-<footer class="container-fluid">
-    <div class="container">
-        <img src="{{ .Site.BaseURL }}/img/ura-logo.svg" alt="Ura Design logo">
-        <p>© Ura Design {{ now.Format "2006" }}<br>{{ i18n "copyright" | markdownify }}</p>
-        <div class="row justify-content-center">
-            <div class="col-auto">
-                <a href="https://github.com/uradotdesign/bridgebeam" rel="noopener noreferrer" target="_blank">{{ i18n "source" }}</a>
-            </div>
-            <div class="col-auto">
-                <a href="{{ relLangURL "/imprint" }}">{{ i18n "imprint" }}</a>
-            </div>
-        </div>
-    </div>
+<footer class="wrap">
+  <a href="https://ura.design/en/"><img src="/img/ura-logo.svg" width="38" height="38" alt="Ura Design"></a>
+  <p>© {{ now.Year }} {{ hugo.Data.imprint.company }}<br>{{ i18n "copyright" | markdownify }}</p>
+  <div class="links">
+    <a href="https://github.com/uradotdesign/bridgebeam">{{ i18n "source" }}</a>
+    {{ with site.GetPage "/imprint" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+  </div>
 </footer>

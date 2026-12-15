@@ -1,7 +1,16 @@
 {
-  "dependencies": {
-    "@fullhuman/postcss-purgecss": "^5.0.0",
-    "postcss": "^8.4.24",
-    "postcss-cli": "^10.1.0"
+  "name": "bridgebeam",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "hugo server --renderToMemory --disableFastRender",
+    "build": "hugo --cleanDestinationDir --minify --panicOnWarning --printI18nWarnings && node -e \"require('node:fs').copyFileSync('public/en/404.html', 'public/404.html')\"",
+    "test": "npm run build && node tests/site.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.0"
   }
 }

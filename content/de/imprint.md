@@ -1,17 +1,18 @@
 +++
 title = "Impressum"
-layout = "single"
+description = "Anschrift, Kontakt, Handelsregistereintrag und USt-IdNr. der Ura Design GmbH, Betreiberin von Bridgebeam, sowie Rechnungsanschrift und Bankverbindung."
+layout = "imprint"
+country = "Deutschland"
+register = "Handelsregister"
+director = "Geschäftsführer"
+vat = "USt-IdNr."
+contact = "Kontakt"
+responsible = "Inhaltlich verantwortlich gemäß § 18 Abs. 2 MStV"
+address = "Anschrift wie oben"
+invoicing = "Rechnungsangaben"
+recipient = "Rechnungsanschrift"
+send = "Rechnungen an"
+reference = "Bitte den Projektnamen oder die Bestellnummer angeben."
+bank = "Bankverbindung für die Zahlung unserer Rechnungen"
+holder = "Kontoinhaber"
 +++
-
-Ura Design wird betrieben von (Impressum nach § 5 TMG, ebenso verantwortlich für den Inhalt nach § 55 Abs. 2 RStV):
-
-Elio Qoshi  
-c/o Cultivation Space\
-Aufgang 4\
-Gottschedstraße 4\
-13357 Berlin\
-Steuernummer: 34/481/01445\
-USt.-IDNr: DE357155567
-
-Email: hello@ura.design\
-Website: https://ura.design
