@@ -1,0 +1,53 @@
+{{ define "main" }}
+  {{ $info := hugo.Data.imprint }}
+  <article class="prose">
+    <h1>{{ .Title }}</h1>
+    <address>
+      <strong>{{ $info.company }}</strong><br>
+      c/o {{ $info.careOf }}<br>
+      {{ $info.street }}<br>
+      {{ $info.city }}<br>
+      {{ .Params.country }}
+    </address>
+    <dl>
+      <dt>{{ .Params.register }}</dt>
+      <dd>{{ $info.register }}</dd>
+      <dt>{{ .Params.director }}</dt>
+      <dd>{{ $info.director }}</dd>
+      <dt>{{ .Params.vat }} (§ 27a UStG)</dt>
+      <dd>{{ $info.vat }}</dd>
+      <dt>{{ .Params.contact }}</dt>
+      <dd><a href="mailto:{{ $info.email }}">{{ $info.email }}</a></dd>
+      <dd>Signal · <a href="https://{{ $info.signal }}">{{ $info.signal }}</a></dd>
+      <dt>{{ .Params.responsible }}</dt>
+      <dd>{{ $info.director }}, {{ .Params.address }}</dd>
+    </dl>
+
+    <h2 id="invoicing">{{ .Params.invoicing }}</h2>
+    <dl>
+      <dt>{{ .Params.recipient }}</dt>
+      <dd>
+        {{ $info.company }}<br>
+        {{ $info.street }}<br>
+        {{ $info.city }}<br>
+        {{ .Params.country }}<br>
+        {{ .Params.vat }} {{ $info.vat }}
+      </dd>
+      <dt>{{ .Params.send }}</dt>
+      <dd><a href="mailto:{{ $info.billing }}">{{ $info.billing }}</a></dd>
+      <dd>{{ .Params.reference }}</dd>
+    </dl>
+
+    <h2>{{ .Params.bank }}</h2>
+    <dl>
+      <dt>{{ .Params.holder }}</dt>
+      <dd>{{ $info.company }}</dd>
+      <dt>IBAN</dt>
+      <dd>{{ $info.iban }}</dd>
+      <dt>BIC</dt>
+      <dd>{{ $info.bic }}</dd>
+      <dt>Bank</dt>
+      <dd>{{ $info.bank }}</dd>
+    </dl>
+  </article>
+{{ end }}

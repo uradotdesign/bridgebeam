@@ -1,0 +1,10 @@
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  {{ if eq . "bolt" }}
+    <path d="M14 2 4 14h7l-1 8 10-12h-7Z"/>
+  {{ else if eq . "paperwork" }}
+    <path d="M5 5v16h13M6 2h8l5 5v9M14 2v5h5M2 2l20 20M8 15h3"/>
+  {{ else if eq . "flexible" }}
+    <path d="M2 18l7-7 4 4 9-10m-7 0h7v7"/>
+  {{ end }}
+</svg>

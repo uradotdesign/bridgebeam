@@ -1,17 +1,18 @@
 +++
 title = "Imprint"
-layout = "single"
+description = "Company registration, contact information, VAT ID, invoicing instructions and bank details for Ura Design GmbH, the operator of Bridgebeam."
+layout = "imprint"
+country = "Germany"
+register = "Commercial register"
+director = "Managing director"
+vat = "VAT ID"
+contact = "Contact"
+responsible = "Responsible for content under § 18 (2) MStV"
+address = "address as above"
+invoicing = "Invoicing details"
+recipient = "Billing address"
+send = "Send invoices to"
+reference = "Include the project name or purchase order number."
+bank = "Bank details for paying our invoices"
+holder = "Account holder"
 +++
-
-Ura Design is operated by (Impressum nach § 5 TMG, ebenso verantwortlich für den Inhalt nach § 55 Abs. 2 RStV):
-
-Elio Qoshi  
-c/o Cultivation Space\
-Aufgang 4\
-Gottschedstraße 4\
-13357 Berlin\
-Tax ID: 34/481/01445\
-VAT: DE357155567
-
-Email: hello@ura.design\
-Website: https://ura.design

@@ -1,186 +1,77 @@
 {{ define "main" }}
-<section id="clients" class="container-fluid pt-5 pb-4">
-    <div class="container justify-content-center">
-        <div class="row justify-content-center">
-            <div class="col-lg-9 col-12">
-                <div class="row">
-                    {{ range where .Site.RegularPages "Type" "clients" }}
-                    <div class="col-lg-2 col-md-4 col-4 text-center">
-                        <a href="{{ .Page.Params.link }}" target="_blank" rel="noopener noreferrer">
-                            <img class="img-fluid client-logo" src="/img/clients/{{ .Page.Params.image }}.svg" alt="{{ .Page.Params.name }}">
-                        </a>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
-        </div>
+  <div class="hero wrap">
+    <h1>{{ i18n "homeTitle" }}</h1>
+    <p>{{ i18n "homeSubtitle" }}</p>
+    <a class="button" href="#plans">{{ i18n "viewPlans" }}</a>
+  </div>
+
+  <ul id="clients" class="wrap" aria-label="{{ i18n "clients" }}">
+    {{ range where site.RegularPages "Type" "clients" }}
+      <li>
+        <a href="{{ .Params.link }}">
+          <img src="/img/clients/{{ .Params.image }}.svg" width="128" height="128" alt="{{ .Params.name }}">
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+
+  <dl id="features" class="wrap">
+    {{ range where site.RegularPages "Type" "features" }}
+      <div>
+        <dt>{{ partial "feature-icon.html" .Params.icon }}{{ .Title }}</dt>
+        <dd>{{ .Params.subtitle }}</dd>
+      </div>
+    {{ end }}
+  </dl>
+
+  <section id="deliverables" class="wrap">
+    <h2>{{ i18n "deliverables" }}</h2>
+    <div class="services">
+      {{ range where site.RegularPages "Type" "deliverables" }}
+        <article>
+          <img class="light" src="/img/illustrations/{{ .Params.image }}.png" width="200" height="200" alt="" loading="lazy">
+          <img class="dark" src="/img/illustrations/{{ .Params.image }}-dark.png" width="201" height="200" alt="" loading="lazy">
+          <div>
+            <h3>{{ .Title }}</h3>
+            <p>{{ .Params.subtitle }}</p>
+          </div>
+        </article>
+      {{ end }}
     </div>
-</section>
+  </section>
 
-<section id="features" class="container-fluid pb-5">
-    <div class="container justify-content-center">
-        <div class="row justify-content-center wrap">
-            <div class="col-lg-11 col-12 p-5">
-                <div class="row justify-content-between">
-                    {{ range where .Site.RegularPages "Type" "features" }}
-                    <div class="col-xl-4 col-12">
-                        <div class="row justify-content-xl-center align-items-center">
-                            <div class="col-auto">
-                                {{ $icon := .Page.Params.icon }}
-                                {{ partial "fontawesome.html" $icon }}
-                            </div>
-                            <div class="col-auto">
-                                <h4 clas="mb-0">{{ .Title }}</h4>
-                                <p class="mb-0">{{ .Page.Params.subtitle }}</p>
-                            </div>
-                        </div>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
+  <section id="plans" class="wrap">
+    <h2>{{ i18n "choosePlans" }} <span>{{ i18n "plan" }}</span></h2>
+    {{ $periods := slice "monthly" "sixmonths" "annually" }}
+    <fieldset class="periods">
+      <legend>{{ i18n "choosePlansSubtitle" }}</legend>
+      {{ range $periods }}
+        <label>
+          <input type="radio" name="period" value="{{ . }}" aria-controls="plans-{{ . }}" {{ if eq . "monthly" }}checked{{ end }}>
+          {{ i18n . }}
+        </label>
+      {{ end }}
+    </fieldset>
+    {{ range $periods }}
+      <div id="plans-{{ . }}" class="pricing">
+        <p>{{ i18n (printf "billed-%s" .) }}</p>
+        <div class="cards">
+          {{ $period := . }}
+          {{ range where site.RegularPages "Type" "plans" }}
+            {{ partial "plan.html" (dict "page" . "period" $period) }}
+          {{ end }}
         </div>
-    </div>
-</section>
+      </div>
+    {{ end }}
+  </section>
 
-<section id="deliverables" class="container-fluid py-5">
-    <div class="container justify-content-between">
-        <h2 class="text-center pb-4">{{ i18n "deliverables" }}</h2>
-        <div class="row pt-4">
-            {{ range where .Site.RegularPages "Type" "deliverables" }}
-            <div class="col-lg-6 col-md-12 col-sm-12 col-12 mb-5 h-100">
-                <div class="row align-items-center">
-                    <div class="col-lg-4 col-md-4 col-4">
-                        <img class="img-fluid light-only" src="/img/illustrations/{{ .Page.Params.image }}.png" alt="{{ .Page.Params.name }}" loading="lazy">
-                        <img class="img-fluid dark-only" src="/img/illustrations/{{ .Page.Params.image }}-dark.png" alt="{{ .Page.Params.name }}" loading="lazy">
-                    </div>
-                    <div class="col-lg-6 col-md-8 col-8">
-                        <h3>{{ .Title }}</h3>
-                        <p class="mb-0">{{ .Page.Params.subtitle }}</p>
-                    </div>
-                </div>
-
-            </div>
-            {{ end }}
-        </div>
-    </div>
-</section>
-
-<section id="plans" class="container-fluid py-5">
-    <div class="container justify-content-between">
-        <h2 class="text-center pb-0">{{ i18n "choosePlans" | markdownify }}</h2>
-        <h4 class="text-center pb-3">{{ i18n "choosePlansSubtitle" }}</h4>
-
-        <div class="row justify-content-center">
-            <div class="d-flex justify-content-center col-12 col-lg-6">
-                <ul class="nav nav-pills mb-3" id="plans-tab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                      <button class="nav-link active" id="plans-monthly-tab" data-bs-toggle="pill" data-bs-target="#plans-monthly" type="button" role="tab" aria-controls="plans-monthly" aria-selected="true">{{ i18n "monthly" }}</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button class="nav-link" id="plans-sixmonths-tab" data-bs-toggle="pill" data-bs-target="#plans-sixmonths" type="button" role="tab" aria-controls="plans-sixmonths" aria-selected="false">{{ i18n "sixmonths" }}</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                      <button class="nav-link" id="plans-annually-tab" data-bs-toggle="pill" data-bs-target="#plans-annually" type="button" role="tab" aria-controls="plans-annually" aria-selected="false">{{ i18n "annually" }}</button>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        
-
-        <div class="tab-content" id="plans-tabContent">
-            <div class="tab-pane show active" id="plans-monthly" role="tabpanel" aria-labelledby="plans-monthly-tab" tabindex="0">
-                <p class="text-center pb-4">{{ i18n "billed-monthly" }}</p>
-                <div class="row">
-                    {{ range where .Site.RegularPages "Type" "monthly" }}
-                    <div class="col-lg-4 col-12 mb-4 mb-lg-3">
-                        <div class="card text-center h-100">
-                            <h3 class="d-flex align-items-center align-self-center"><img class="star me-2" width="32px" src="/img/illustrations/{{ .Page.Params.icon }}.svg" alt="{{ .Title }}" loading="lazy"> {{ .Title }}</h3>
-                            <p class="mb-1">{{ .Page.Params.subtitle }}</p>
-                            {{ if eq .Page.Params.weight 1 }}<div class="text-center"><p class="default">{{ i18n "default" }}</p></div>{{ end }}
-                            {{ with .Page.Params.saving }}<div class="text-center"><p class="discount">{{ . }} {{ i18n "saving" }}</p></div>{{ end }}
-                            <p class="price mb-0">€{{ .Page.Params.price }}<span>/{{ i18n "month" }}</span></p>
-                            <div class="text-center"><p class="rate">{{ .Page.Params.rate }}€/{{ i18n "hour" }}</p></div>
-                            <a class="schedule" href="{{ .Page.Params.call }}" rel="noopener noreferrer" target="_blank">{{ i18n "scheduleCall" }}</a>
-                            <hr>
-                            <p class="included text-start">{{ i18n "included" }}</p>
-                            {{ range .Param "features" }}
-                                <p class="feature">{{ partial "fontawesome.html" "solid/check" }} {{ . }}</p>
-                            {{ end }}
-                            <a class="get-started mt-auto" href="{{ .Page.Params.link }}" rel="noopener noreferrer" target="_blank">{{ i18n "getStarted" }}</a>
-                        </div>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
-
-            <div class="tab-pane" id="plans-sixmonths" role="tabpanel" aria-labelledby="plans-sixmonths-tab" tabindex="0">
-                <p class="text-center pb-4">{{ i18n "billed-sixmonths" }}</p>
-                <div class="row">
-                    {{ range where .Site.RegularPages "Type" "sixmonths" }}
-                    <div class="col-lg-4 col-12 mb-4 mb-lg-3">
-                        <div class="card text-center h-100">
-                            <h3 class="d-flex align-items-center align-self-center"><img class="star me-2" width="32px" src="/img/illustrations/{{ .Page.Params.icon }}.svg" alt="{{ .Title }}" loading="lazy"> {{ .Title }}</h3>
-                            <p class="mb-1">{{ .Page.Params.subtitle }}</p>
-                            {{ with .Page.Params.saving }}<div class="text-center"><p class="discount">{{ . }} {{ i18n "saving" }}</p></div>{{ end }}
-                            <p class="price mb-0">€{{ .Page.Params.price }}<span>/{{ i18n "month" }}</span></p>
-                            <div class="text-center"><p class="rate">{{ .Page.Params.rate }}€/{{ i18n "hour" }}</p></div>
-                            <a class="schedule" href="{{ .Page.Params.call }}" rel="noopener noreferrer" target="_blank">{{ i18n "scheduleCall" }}</a>
-                            <hr>
-                            <p class="included text-start">{{ i18n "included" }}</p>
-                            {{ range .Param "features" }}
-                                <p class="feature">{{ partial "fontawesome.html" "solid/check" }} {{ . }}</p>
-                            {{ end }}
-                            <a class="get-started mt-auto" href="{{ .Page.Params.link }}" rel="noopener noreferrer" target="_blank">{{ i18n "getStarted" }}</a>
-                        </div>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
-
-            <div class="tab-pane" id="plans-annually" role="tabpanel" aria-labelledby="plans-annually-tab" tabindex="0">
-                <p class="text-center pb-4">{{ i18n "billed-annually" }}</p>
-                <div class="row">
-                    {{ range where .Site.RegularPages "Type" "annually" }}
-                    <div class="col-lg-4 col-12 mb-4 mb-lg-3">
-                        <div class="card text-center h-100">
-                            <h3 class="d-flex align-items-center align-self-center"><img class="star me-2" width="32px" src="/img/illustrations/{{ .Page.Params.icon }}.svg" alt="{{ .Title }}" loading="lazy"> {{ .Title }}</h3>
-                            <p class="mb-1">{{ .Page.Params.subtitle }}</p>
-                            {{ with .Page.Params.saving }}<div class="text-center"><p class="discount">{{ . }} {{ i18n "saving" }}</p></div>{{ end }}
-                            <p class="price mb-0">€{{ .Page.Params.price }}<span>/{{ i18n "month" }}</span></p>
-                            <div class="text-center"><p class="rate">{{ .Page.Params.rate }}€/{{ i18n "hour" }}</p></div>
-                            <a class="schedule" href="{{ .Page.Params.call }}" rel="noopener noreferrer" target="_blank">{{ i18n "scheduleCall" }}</a>
-                            <hr>
-                            <p class="included text-start">{{ i18n "included" }}</p>
-                            {{ range .Param "features" }}
-                                <p class="feature">{{ partial "fontawesome.html" "solid/check" }} {{ . }}</p>
-                            {{ end }}
-                            <a class="get-started mt-auto" href="{{ .Page.Params.link }}" rel="noopener noreferrer" target="_blank">{{ i18n "getStarted" }}</a>
-                        </div>
-                    </div>
-                    {{ end }}
-                </div>
-            </div>
-        </div>  
-    </div>
-</section>
-
-<section id="faq" class="container-fluid py-5">
-    <div class="container">
-        <h2 class="text-center pb-4">{{ i18n "faq" }}</h2>
-        <div class="row justify-content-center">
-            <div class="col-lg-8 col-12">
-                {{ $lang := .Site.Language.Lang }}
-                {{ range index .Site.Data $lang }}
-                <details>
-                    <summary>{{ .question }} {{ partial "fontawesome.html" "solid/chevron-down" }}</summary>
-                    <div class="summary">
-                        <p>{{ .answer | markdownify }}</p>
-                    </div>
-                </details>
-                {{ end }}
-            </div>
-        </div>
-    </div>
-</section>
+  <section id="faq" class="wrap">
+    <h2>{{ i18n "faq" }}</h2>
+    {{ range index hugo.Data .Language.Lang }}
+      <details>
+        <summary>{{ .question }}</summary>
+        <p>{{ .answer | markdownify }}</p>
+      </details>
+    {{ end }}
+  </section>
 {{ end }}
-

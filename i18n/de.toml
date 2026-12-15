@@ -1,104 +1,34 @@
-# Translations for English
-# https://gohugo.io/content-management/multilingual/#translation-of-strings
-
-# Generic
-[translations]
-other = "Translations"
-
-[postAvailable]
-other = "Also available in"
-
-[skipLink]
-other = "Skip to content"
-
-[404Title]
-other = "Nothing to see here. Yet."
-
-[contact]
-other = "Contact"
-
-[newsletter]
-other = "Newsletter"
-
-[copyright]
-other = "Einige Rechte vorbehalten. Sofern nicht anders angegeben, steht der Inhalt dieser Seite unter einer [Creative Commons lizenz](https://creativecommons.org/licenses/by-nc-sa/4.0/)."
-
-[customer-portal]
-other = "Konto"
-
-# Homepage
-[homeTitle]
-other = "Verstärke deine digitale Präsenz mit deinem eigenen UX/UI-Partner"
-[homeSubtitle]
-other = "Erledige deine Designanfragen mit erfahrenen Designern, die dein Unternehmen verstehen. Zahle nach Bedarf. Jederzeit kündbar."
-[viewPlans]
-other = "Preispläne anzeigen"
-[deliverables]
-other = "Leistungen"
-[choosePlans]
-other = "Wähle deinen <span class='accent'>Plan</span>"
-[choosePlansSubtitle]
-other = "Zahle monatlich oder jährlich."
-[monthly]
-other = "Monatlich"
-[sixmonths]
-other = "6 Monate"
-[annually]
-other = "Jährlich"
-[billed-monthly]
-other = "Zahle Monatlich"
-[billed-sixmonths]
-other = "Zahle jede 6 Monate"
-[billed-annually]
-other = "Zahle jährlich"
-[getStarted]
-other = "Abonnieren"
-[scheduleCall]
-other = "Anruf vereinbaren"
-[included]
-other = "WAS INBEGRIFFEN IST"
-
-[home]
-other = "Home"
-
-[notFound]
-other = "Oops, page not found…"
-
-[imprint]
-other = "Impressum"
-
-[source]
-other = "Source code"
-
-[faq]
-other = "Frequently Asked Questions"
-
-[default]
-other = "Standardpreise"
-
-[saving]
-other = "Ersparnisse"
-
-[hour]
-other = "Std"
-
-[month]
-other = "Mo"
-
-# posts/single.html
-[readingTime]
-one   = "1 min read"
-other = "{{ .Count }} min read"
-
-[tableOfContents]
-other = "Table of Contents"
-
-[wordCount]
-one   = "One Word"
-other = "{{ .Count }} Words"
-
-[publishDate]
-other = "Published on"
-
-[updatedOn]
-other = "last updated on"
+skipLink = "Zum Inhalt springen"
+navigation = "Hauptnavigation"
+brand = "Bridgebeam von Ura Design"
+customer-portal = "Konto"
+theme = "Farbschema"
+system = "System"
+light = "Hell"
+dark = "Dunkel"
+notFound = "Seite nicht gefunden"
+homeTitle = "Verstärke deine digitale Präsenz mit deinem eigenen UX/UI-Partner"
+homeSubtitle = "Erledige deine Designanfragen mit erfahrenen Designern, die dein Unternehmen verstehen. Zahle nach Bedarf. Jederzeit kündbar."
+viewPlans = "Preispläne anzeigen"
+clients = "Kunden"
+deliverables = "Leistungen"
+choosePlans = "Wähle deinen"
+plan = "Plan"
+choosePlansSubtitle = "Wie oft möchtest du zahlen?"
+monthly = "Monatlich"
+sixmonths = "6 Monate"
+annually = "Jährlich"
+billed-monthly = "Monatliche Abrechnung"
+billed-sixmonths = "Abrechnung alle 6 Monate"
+billed-annually = "Jährliche Abrechnung"
+getStarted = "Abonnieren"
+scheduleCall = "Anruf vereinbaren"
+included = "Enthaltene Leistungen"
+default = "Standardpreis"
+saving = "Ersparnis"
+hour = "Std."
+month = "Monat"
+faq = "Häufig gestellte Fragen"
+copyright = "Einige Rechte vorbehalten. Sofern nicht anders angegeben, stehen die Inhalte dieser Seite unter einer [Creative-Commons-Lizenz](https://creativecommons.org/licenses/by-nc-sa/4.0/)."
+source = "Quellcode"
+support = "Stunden Designunterstützung"

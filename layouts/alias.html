@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="{{ .Page.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ partial "metadata.html" .Page }}
+  <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+</head>
+<body>
+  <main><a href="{{ .Permalink }}">{{ site.Title }} · {{ .Page.Language.Label }}</a></main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{{ $title := printf "%s | %s" .Title site.Title }}
+{{ $image := "img/default.png" | absURL }}
+{{ $size := images.Config "static/img/default.png" }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ .Description }}">
+<meta name="robots" content="max-image-preview:large">
+<meta name="author" content="{{ hugo.Data.imprint.company }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{ if eq .Language.Lang "en" }}
+    <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  {{ end }}
+{{ end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ replace .Language.Locale "-" "_" }}">
+{{ range .Translations }}
+  <meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
+{{ end }}
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:image:width" content="{{ $size.Width }}">
+<meta property="og:image:height" content="{{ $size.Height }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="{{ i18n "brand" }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ .Description }}">
+<meta name="twitter:image" content="{{ $image }}">
+<meta name="twitter:image:alt" content="{{ i18n "brand" }}">

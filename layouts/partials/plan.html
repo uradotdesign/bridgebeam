@@ -1,0 +1,30 @@
+{{ $period := .period }}
+{{ $plan := index hugo.Data.plans .page.File.ContentBaseName }}
+{{ $offer := index $plan $period }}
+{{ $price := lang.FormatNumber 0 $offer.price }}
+{{ $rate := div (float $offer.price) $plan.hours }}
+{{ with .page }}
+<article class="card">
+  <h3>
+    <img src="/img/illustrations/{{ .Params.icon }}.svg" width="32" height="32" alt="" loading="lazy">
+    {{ .Title }}
+  </h3>
+  <p>{{ .Params.subtitle }}</p>
+  {{ with $offer.saving }}
+    <p class="badge saving">{{ . }} {{ i18n "saving" }}</p>
+  {{ else }}
+    <p class="badge">{{ i18n "default" }}</p>
+  {{ end }}
+  <p class="price"><strong>{{ if eq .Language.Lang "de" }}{{ $price }}&nbsp;€{{ else }}€{{ $price }}{{ end }}</strong>/{{ i18n "month" }}</p>
+  <p class="rate">{{ lang.FormatNumber (cond (eq $rate (math.Floor $rate)) 0 2) $rate }}&nbsp;€/{{ i18n "hour" }}</p>
+  <a class="schedule" href="{{ $plan.call }}">{{ i18n "scheduleCall" }}<span class="sr-only"> – {{ .Title }}</span></a>
+  <h4>{{ i18n "included" }}</h4>
+  <ul>
+    <li>{{ $plan.hours }} {{ i18n "support" }}</li>
+    {{ range .Params.features }}
+      <li>{{ . }}</li>
+    {{ end }}
+  </ul>
+  <a class="button" href="{{ $offer.link }}">{{ i18n "getStarted" }}<span class="sr-only"> – {{ .Title }}, {{ i18n $period }}</span></a>
+</article>
+{{ end }}

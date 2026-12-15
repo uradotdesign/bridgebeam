@@ -1,108 +1,34 @@
-# Translations for English
-# https://gohugo.io/content-management/multilingual/#translation-of-strings
-
-# Generic
-[translations]
-other = "Translations"
-
-[postAvailable]
-other = "Also available in"
-
-[skipLink]
-other = "Skip to content"
-
-[404Title]
-other = "Nothing to see here. Yet."
-
-[contact]
-other = "Contact"
-
-[newsletter]
-other = "Newsletter"
-
-[copyright]
-other = "Some rights reserved. Unless otherwise noted, content on this page is under a [Creative Commons license](https://creativecommons.org/licenses/by-nc-sa/4.0/)."
-
-[customer-portal]
-other = "Account"
-
-# Homepage
-[homeTitle]
-other = "Supercharge your digital presence with your own UX/UI partner"
-[homeSubtitle]
-other = "Handle your design requests with experienced designers who understand the open source and non-profit sector. No strings attached."
-[viewPlans]
-other = "View Plans"
-[deliverables]
-other = "Deliverables"
-[choosePlans]
-other = "Choose your <span class='accent'>plan</span>"
-[choosePlansSubtitle]
-other = "Pay monthly or annually."
-[monthly]
-other = "Monthly"
-[sixmonths]
-other = "6 Months"
-[annually]
-other = "Annually"
-[billed-monthly]
-other = "Billed monthly"
-[billed-sixmonths]
-other = "Billed every 6 months"
-[billed-annually]
-other = "Billed annually"
-[getStarted]
-other = "Subscribe"
-[scheduleCall]
-other = "Schedule a call"
-[included]
-other = "What's included"
-
-# Footer
-[letsTalk]
-other = "Let's talk"
-
-[imprint]
-other = "Imprint"
-
-[source]
-other = "Source code"
-
-[faq]
-other = "Frequently Asked Questions"
-
-[default]
-other = "Default pricing"
-
-[saving]
-other = "savings"
-
-[hour]
-other = "hr"
-
-[month]
-other = "mo"
-
-[home]
-other = "Home"
-
-[notFound]
-other = "Oops, page not found…"
-
-# posts/single.html
-[readingTime]
-one   = "1 min read"
-other = "{{ .Count }} min read"
-
-[tableOfContents]
-other = "Table of Contents"
-
-[wordCount]
-one   = "One Word"
-other = "{{ .Count }} Words"
-
-[publishDate]
-other = "Published on"
-
-[updatedOn]
-other = "last updated on"
+skipLink = "Skip to content"
+navigation = "Main navigation"
+brand = "Bridgebeam by Ura Design"
+customer-portal = "Account"
+theme = "Color theme"
+system = "System"
+light = "Light"
+dark = "Dark"
+notFound = "Page not found"
+homeTitle = "Supercharge your digital presence with your own UX/UI partner"
+homeSubtitle = "Handle your design requests with experienced designers who understand the open source and nonprofit sectors. No strings attached."
+viewPlans = "View plans"
+clients = "Clients"
+deliverables = "Deliverables"
+choosePlans = "Choose your"
+plan = "plan"
+choosePlansSubtitle = "How often would you like to pay?"
+monthly = "Monthly"
+sixmonths = "6 months"
+annually = "Annually"
+billed-monthly = "Billed monthly"
+billed-sixmonths = "Billed every 6 months"
+billed-annually = "Billed annually"
+getStarted = "Subscribe"
+scheduleCall = "Schedule a call"
+included = "What’s included"
+default = "Default pricing"
+saving = "savings"
+hour = "hr"
+month = "mo"
+faq = "Frequently asked questions"
+copyright = "Some rights reserved. Unless otherwise noted, content on this page is under a [Creative Commons license](https://creativecommons.org/licenses/by-nc-sa/4.0/)."
+source = "Source code"
+support = "hours of design support"

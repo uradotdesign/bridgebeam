@@ -1,0 +1,25 @@
+<button type="button" class="theme" popovertarget="themes" aria-label="{{ i18n "theme" }}">
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/>
+  </svg>
+</button>
+<fieldset id="themes" popover>
+  <legend class="sr-only">{{ i18n "theme" }}</legend>
+  {{ range slice "system" "light" "dark" }}
+    <label><input type="radio" name="theme" value="{{ . }}" {{ if eq . "system" }}checked{{ end }}> {{ i18n . }}</label>
+  {{ end }}
+</fieldset>
+<script>
+  // CSS applies the theme. Only remembering it across pages needs JavaScript.
+  const themes = document.getElementById('themes')
+  try {
+    const saved = localStorage.getItem('data-theme')
+    for (const option of themes.elements) {
+      if (option.value === saved) option.checked = true
+    }
+    themes.addEventListener('change', event => {
+      try { localStorage.setItem('data-theme', event.target.value) } catch {}
+    })
+  } catch {}
+</script>

@@ -1,6 +1,6 @@
 +++
 title = "Flexibel"
 subtitle = "Ändere dein Abo jederzeit"
-icon = "regular/arrow-trend-up"
+icon = "flexible"
 weight = 3
 +++

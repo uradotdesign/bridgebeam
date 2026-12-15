@@ -1,100 +1,28 @@
-baseURL = "https://bridgebeam.design"
+baseURL = "https://bridgebeam.design/"
 title = "Bridgebeam"
-
 defaultContentLanguage = "en"
-languageCode = "en-us"
 defaultContentLanguageInSubdir = true
-
-archetypeDir = "archetypes"
-contentDir   = "content"
-dataDir      = "data"
-layoutDir    = "layouts"
-publishDir   = "public"
-
-buildDrafts  = false
-buildFuture  = false
-buildExpored = false
-canonifyURLs = true
-
 enableRobotsTXT = true
-enableGitInfo   = false
-enableEmoji     = true
-enableMissingTranslationPlaceholders = false
-disableRSS     = false
-disableSitemap = false
-disable404     = false
+disableKinds = ["section", "taxonomy", "term", "rss"]
 disableHugoGeneratorInject = true
 
-pluralizeListTitles = false
+[languages.en]
+  label = "English"
+  locale = "en-US"
+  contentDir = "content/en"
+  weight = 1
 
-[permalinks]
-  # blog = "/blog/:filename/"
+[languages.de]
+  label = "Deutsch"
+  locale = "de-DE"
+  contentDir = "content/de"
+  weight = 2
 
-[author]
-  name = "Ura Design"
-  email = "hello@ura.design"
-
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
-    [markup.goldmark.extensions]
-      definitionList = true
-      footnote = true
-
-[taxonomies]
-  category = "categories"
-  tag = "tags"
-
-[params]
-  dateform        = "Jan 2, 2006"
-  dateformShort   = "Jan 2"
-  dateformNum     = "2006-01-02"
-  dateformNumTime = "2006-01-02 15:04"
-
-  # Metadata mostly used in document's head
-  description = "Ura is a digital studio which focuses on visual communication solutions tailored for Open Source and Internet Freedom projects."
-  keywords = "design, ux, ui, public, developer, privacy, security, foss, floss"
-  images = ["img/default.png"]
-
-  # Prefix of link to the git commit detail page. GitInfo must be enabled.
-  gitUrl = "https://github.com/uradotdesign/bridgebeam/commit/"
-
-  # Integrate Javascript files or stylesheets by adding the url to the external assets or by
-  # linking local files with their path relative to the static folder, e.g. "css/styles.css"
-  customCSS = []
-  customJS  = []
-
-  # Colors for favicons
-  [params.favicon.color]
-    mask = "#1f78d1"
-    msapplication = "#1f78d1"
-
-disableLanguages = ["de"]
-
-[languages]
-  [languages.en]
-    languageName = "EN"
-    contentDir = "content/en"
-    weight    = 1
-
-  [languages.de]
-    languageName = "DE"
-    contentDir = "content/de"
-    weight    = 2
-
-[privacy]
-  [privacy.instagram]
-    disable = false
-    simple = true
-  [privacy.twitter]
-    disable = false
-    enableDNT = true
-    simple = false
-  [privacy.vimeo]
-    disable = false
-    enableDNT = true
-    simple = false
-  [privacy.youtube]
-    disable = false
-    privacyEnhanced = true
+# Homepage components stay in page collections without publishing separate URLs.
+[[cascade]]
+  [cascade.target]
+    path = "/{clients,features,deliverables,plans}/**"
+  [cascade.build]
+    render = "link"
+  [cascade.sitemap]
+    disable = true

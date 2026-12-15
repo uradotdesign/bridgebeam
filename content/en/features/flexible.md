@@ -1,6 +1,6 @@
 +++
 title = "Flexible"
 subtitle = "Change your plan anytime"
-icon = "regular/arrow-trend-up"
+icon = "flexible"
 weight = 3
 +++
