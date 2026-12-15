@@ -26,3 +26,14 @@ disableHugoGeneratorInject = true
     render = "link"
   [cascade.sitemap]
     disable = true
+
+# Hugo serves localized error pages. GitHub Pages uses the root copy from npm run build.
+[[server.redirects]]
+  from = "/de/**"
+  to = "/de/404.html"
+  status = 404
+
+[[server.redirects]]
+  from = "/**"
+  to = "/en/404.html"
+  status = 404
